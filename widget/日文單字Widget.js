@@ -6,7 +6,14 @@ const SITE = 'https://maxchang927.github.io/japanese-app/';
 // ---- 以下不用改 ----
 const fm = FileManager.local();
 const FILE = fm.joinPath(fm.documentsDirectory(), 'jp-widget-state.json');
-const load = () => { try { return JSON.parse(fm.readString(FILE)); } catch (e) { return { learned: [], words: [] }; } };
+const load = () => {
+  let s = null;
+  try { if (fm.fileExists(FILE)) s = JSON.parse(fm.readString(FILE)); } catch (e) { s = null; }
+  if (!s || typeof s !== 'object') s = {};
+  if (!Array.isArray(s.learned)) s.learned = [];
+  if (!Array.isArray(s.words)) s.words = [];
+  return s;
+};
 const save = s => fm.writeString(FILE, JSON.stringify(s));
 
 async function fetchWords(state) {
