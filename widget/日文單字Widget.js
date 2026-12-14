@@ -1,7 +1,7 @@
 // 日文單字 Widget（Scriptable）
 // 用法：在 Scriptable 新增腳本，命名為「日文單字Widget」，貼上本檔內容。
 // ① 只要改下面這一行 SITE（你的網頁版 App 網址，結尾要有 /）
-const SITE = 'https://你的帳號.github.io/japanese-app/';
+const SITE = 'https://maxchang927.github.io/japanese-app/';
 
 // ---- 以下不用改 ----
 const fm = FileManager.local();
